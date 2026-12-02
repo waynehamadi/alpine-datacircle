@@ -1,0 +1,76 @@
+{
+  "name": "@datacircle/alpine",
+  "version": "0.1.0",
+  "description": "An Alpine.js plugin for Datacircle's open API. Find the best GTM APIs. List every API and see which provider ranks first on each one. Search every provider's pricing plans. See where a provider ranks. No API key needed.",
+  "keywords": [
+    "alpinejs",
+    "alpine",
+    "alpine-plugin",
+    "alpinejs-plugin",
+    "gtm",
+    "gtm-apis",
+    "api",
+    "api-directory",
+    "api-pricing",
+    "b2b-data",
+    "data-enrichment",
+    "datacircle"
+  ],
+  "homepage": "https://datacircle.dev",
+  "bugs": {
+    "url": "https://github.com/waynehamadi/alpine-datacircle/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/waynehamadi/alpine-datacircle.git"
+  },
+  "license": "MIT",
+  "author": "Datacircle <wayne@datacircle.dev> (https://datacircle.dev)",
+  "type": "module",
+  "sideEffects": [
+    "./dist/cdn.js",
+    "./dist/cdn.min.js"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "jsdelivr": "./dist/cdn.min.js",
+  "unpkg": "./dist/cdn.min.js",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.check.json && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/cjs.mjs && node scripts/cdn.mjs",
+    "test": "vitest run",
+    "test:floor": "ALPINE=floor vitest run test/plugin.test.ts",
+    "test:live": "DATACIRCLE_LIVE=1 vitest run test/live.test.ts",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "alpine-floor": "npm:alpinejs@3.2.1",
+    "alpinejs": "^3.17.6",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
